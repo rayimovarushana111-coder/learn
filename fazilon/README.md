@@ -5,14 +5,14 @@ Arizalar Telegram orqali admin lichkasiga keladi.
 
 ## Tuzilma
 
-| Fayl | Nima uchun |
-|---|---|
-| `config.js` | **Asosiy sozlamalar**: Pixel ID, kontaktlar, mahsulotlar, galereya, fikrlar, hamkorlar |
-| `i18n.js` | Barcha matnlar (`uz` va `ru`). Kirillcha matn lotinchadan avtomatik yasaladi |
-| `index.html`, `styles.css`, `app.js` | Sahifa, dizayn va mantiq |
-| `analytics.js` | Meta Pixel, GA4 va Yandex Metrika |
-| `api/lead.js` | Arizani Telegramga yuboradigan server funksiyasi (Vercel) |
-| `assets/` | Logotip, rasmlar va videolar |
+| Fayl                                 | Nima uchun                                                                             |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| `config.js`                          | **Asosiy sozlamalar**: Pixel ID, kontaktlar, mahsulotlar, galereya, fikrlar, hamkorlar |
+| `i18n.js`                            | Barcha matnlar (`uz` va `ru`). Kirillcha matn lotinchadan avtomatik yasaladi           |
+| `index.html`, `styles.css`, `app.js` | Sahifa, dizayn va mantiq                                                               |
+| `analytics.js`                       | Meta Pixel, GA4 va Yandex Metrika                                                      |
+| `api/lead.js`                        | Arizani Telegramga yuboradigan server funksiyasi (Vercel)                              |
+| `assets/`                            | Logotip, rasmlar va videolar                                                           |
 
 ## 1. Telegram bot (arizalar uchun)
 
@@ -37,12 +37,13 @@ Arizalar Telegram orqali admin lichkasiga keladi.
 1. Vercel → Project → **Settings → Domains** → `fazilon.uz` va `www.fazilon.uz` ni qoʻshing.
 2. Domen registratori panelida (ahost, webhost.uz, cctld.uz va h.k.) **DNS yozuvlari**ni qoʻying:
 
-   | Turi | Nom (host) | Qiymat |
-   |---|---|---|
-   | `A` | `@` | `76.76.21.21` |
-   | `CNAME` | `www` | `cname.vercel-dns.com` |
+   | Turi    | Nom (host) | Qiymat                 |
+   | ------- | ---------- | ---------------------- |
+   | `A`     | `@`        | `76.76.21.21`          |
+   | `CNAME` | `www`      | `cname.vercel-dns.com` |
 
    Vercel sizga boshqa qiymat koʻrsatsa, oʻshani yozing. Eski `A` yoki `CNAME` yozuvlarini oʻchiring.
+
 3. DNS 15 daqiqadan bir necha soatgacha yangilanadi. SSL (https) avtomatik yoqiladi.
    `www.fazilon.uz` avtomatik ravishda `fazilon.uz` ga yoʻnaltiriladi.
 
@@ -50,7 +51,7 @@ Arizalar Telegram orqali admin lichkasiga keladi.
 
 1. https://business.facebook.com/events_manager → **Connect data sources → Web** → Pixel yarating.
 2. Pixel ID'ni (15–16 xonali raqam) `config.js` dagi `metaPixelId` ga yozing:
-   ```js
+   ```text
    metaPixelId: '1234567890123456',
    ```
 3. Kuzatiladigan hodisalar:
@@ -65,15 +66,18 @@ Google Analytics va Yandex Metrika uchun ham IDni `config.js` ga yozish kifoya.
 ## 5. Kontentni yangilash
 
 **Mahsulot rasmi.** Rasmni `assets/products/` papkasiga qoʻying (masalan, `krujka.jpg`) va `config.js` dagi kerakli mahsulotga yozing:
-```js
+
+```text
 { cat: 'drinkware', icon: 'mug', uz: 'Krujkalar', ru: 'Кружки', img: 'assets/products/krujka.jpg' },
 ```
 
 **Portfolio (rasm va video).** Fayllarni `assets/gallery/` papkasiga qoʻying va `gallery` roʻyxatiga qoʻshing:
-```js
+
+```text
 { type: 'image', src: 'assets/gallery/1.jpg', uz: 'Futbolkalarga logotip', ru: 'Логотип на футболках' },
 { type: 'video', src: 'assets/gallery/1.mp4', poster: 'assets/gallery/1.jpg', uz: 'Ishlab chiqarish', ru: 'Производство' },
 ```
+
 Video uchun 15 MB dan kichik `.mp4` fayl tavsiya qilinadi. Kattaroq videoni YouTube yoki Instagram'ga joylagan maʼqul.
 
 **Fikrlar.** Faqat haqiqiy mijozlarning ruxsati bilan qoʻshing (`testimonials`). **Hamkorlar logotiplari** esa `partners` roʻyxatiga yoziladi.
@@ -83,4 +87,5 @@ Video uchun 15 MB dan kichik `.mp4` fayl tavsiya qilinadi. Kattaroq videoni YouT
 ```bash
 cd fazilon && python3 -m http.server 8080   # http://localhost:8080
 ```
+
 Forma faqat Vercelda (yoki `vercel dev` bilan) ishlaydi.

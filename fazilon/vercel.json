@@ -15,6 +15,11 @@
     }
   ],
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.fazilon.uz" }], "destination": "https://fazilon.uz/:path*", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.fazilon.uz" }],
+      "destination": "https://fazilon.uz/:path*",
+      "permanent": true
+    }
   ]
 }

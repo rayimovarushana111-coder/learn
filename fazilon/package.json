@@ -2,5 +2,7 @@
   "name": "fazilon-uz",
   "private": true,
   "description": "Fazilon.uz — korporativ sovg'alar va suvenirlar sayti",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -22,6 +22,23 @@ export default defineConfig(
     },
   },
   {
+    // fazilon.uz static site: plain browser scripts
+    files: ['fazilon/**/*.js'],
+    ignores: ['fazilon/api/**'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: globals.browser,
+    },
+  },
+  {
+    // fazilon.uz Vercel serverless functions (CommonJS)
+    files: ['fazilon/api/**/*.js'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: globals.node,
+    },
+  },
+  {
     files: ['**/*.{md,mdx}/*.cjs'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
