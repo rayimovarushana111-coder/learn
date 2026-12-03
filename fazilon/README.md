@@ -11,7 +11,7 @@ Arizalar Telegram orqali admin lichkasiga keladi.
 | `i18n.js`                            | Barcha matnlar (`uz` va `ru`). Kirillcha matn lotinchadan avtomatik yasaladi           |
 | `index.html`, `styles.css`, `app.js` | Sahifa, dizayn va mantiq                                                               |
 | `analytics.js`                       | Meta Pixel, GA4 va Yandex Metrika                                                      |
-| `api/lead.js`                        | Arizani Telegramga yuboradigan server funksiyasi (Vercel)                              |
+| `functions/api/lead.js`              | Arizani Telegramga yuboradigan server funksiyasi (Cloudflare Pages Functions)          |
 | `assets/`                            | Logotip, rasmlar va videolar                                                           |
 
 ## 1. Telegram bot (arizalar uchun)
@@ -21,31 +21,35 @@ Arizalar Telegram orqali admin lichkasiga keladi.
 3. Admin **@userinfobot** ga yozib, oʻz **chat ID** raqamini oladi (masalan, `123456789`).
    Bir nechta admin boʻlsa, har biri 2–3-qadamlarni bajaradi, IDlar vergul bilan yoziladi: `111,222`.
 
-## 2. Vercelga joylash
+## 2. Cloudflare Pages'ga joylash (bepul)
 
-1. https://vercel.com ga GitHub orqali kiring → **Add New → Project** → shu repozitoriyni tanlang.
-2. **Root Directory** maydoniga `fazilon` deb yozing. Bu muhim, chunki repoda boshqa loyiha ham bor.
-3. **Environment Variables** boʻlimiga qoʻshing:
-   - `TELEGRAM_BOT_TOKEN` = BotFather bergan token
-   - `TELEGRAM_CHAT_ID` = admin chat ID
-4. **Deploy** tugmasini bosing. Sayt `xxx.vercel.app` manzilida ochiladi, formani sinab koʻring.
+1. https://dash.cloudflare.com da roʻyxatdan oʻting (bepul **Free** tarif).
+2. Chap menyuda **Workers & Pages** → **Create** → **Pages** → **Connect to Git** ni tanlang.
+3. GitHub akkauntingizni ulang va `learn` repozitoriyini tanlang → **Begin setup**.
+4. Sozlamalar:
+   - **Production branch:** `main`
+   - **Framework preset:** `None`
+   - **Build command:** boʻsh qoldiring
+   - **Build output directory:** `/`
+   - **Root directory (advanced):** `fazilon` — bu muhim, chunki repoda boshqa loyiha ham bor.
+5. **Save and Deploy** ni bosing. Sayt `fazilon-xxx.pages.dev` manzilida ochiladi.
+6. Loyiha → **Settings → Variables and Secrets** (Production) boʻlimiga qoʻshing:
+   - `TELEGRAM_BOT_TOKEN` — turi **Secret**, qiymati BotFather bergan token
+   - `TELEGRAM_CHAT_ID` — admin chat ID
+7. **Deployments** → oxirgi deploy → **Retry deployment** (oʻzgaruvchilar kuchga kirishi uchun). Formani sinab koʻring.
 
-> Token faqat Vercelda saqlanadi va sayt kodiga yozilmaydi, shuning uchun uni hech kim koʻra olmaydi.
+> Token faqat Cloudflare'da saqlanadi, sayt kodida yoʻq — uni hech kim koʻra olmaydi.
 
 ## 3. Domen: fazilon.uz
 
-1. Vercel → Project → **Settings → Domains** → `fazilon.uz` va `www.fazilon.uz` ni qoʻshing.
-2. Domen registratori panelida (ahost, webhost.uz, cctld.uz va h.k.) **DNS yozuvlari**ni qoʻying:
+Asosiy domenni (`fazilon.uz`) Pages'ga ulash uchun domen Cloudflare DNS'ida boʻlishi kerak:
 
-   | Turi    | Nom (host) | Qiymat                 |
-   | ------- | ---------- | ---------------------- |
-   | `A`     | `@`        | `76.76.21.21`          |
-   | `CNAME` | `www`      | `cname.vercel-dns.com` |
-
-   Vercel sizga boshqa qiymat koʻrsatsa, oʻshani yozing. Eski `A` yoki `CNAME` yozuvlarini oʻchiring.
-
-3. DNS 15 daqiqadan bir necha soatgacha yangilanadi. SSL (https) avtomatik yoqiladi.
-   `www.fazilon.uz` avtomatik ravishda `fazilon.uz` ga yoʻnaltiriladi.
+1. Cloudflare → **Add a domain** → `fazilon.uz` → **Free** tarif. Cloudflare mavjud DNS yozuvlarini oʻzi koʻchiradi.
+2. Cloudflare sizga **2 ta nameserver** beradi (masalan, `xxx.ns.cloudflare.com`).
+3. Domen registratori panelida (ahost, webhost.uz, cctld.uz va h.k.) domenning **NS (nameserver)**larini shu ikkitasiga almashtiring.
+   Pochta (masalan, `@fazilon.uz` email) ishlatsangiz, Cloudflare'da MX yozuvlari koʻchganini tekshiring.
+4. Bir necha soat ichida Cloudflare domenni **Active** qiladi.
+5. Pages loyihasi → **Custom domains** → **Set up a custom domain** → `fazilon.uz`, keyin yana `www.fazilon.uz`. DNS yozuvlari va SSL avtomatik qoʻyiladi.
 
 ## 4. Meta Pixel (Facebook/Instagram reklama)
 
@@ -88,4 +92,4 @@ Video uchun 15 MB dan kichik `.mp4` fayl tavsiya qilinadi. Kattaroq videoni YouT
 cd fazilon && python3 -m http.server 8080   # http://localhost:8080
 ```
 
-Forma faqat Vercelda (yoki `vercel dev` bilan) ishlaydi.
+Forma faqat Cloudflare Pages'da (yoki `npx wrangler pages dev .` bilan) ishlaydi.

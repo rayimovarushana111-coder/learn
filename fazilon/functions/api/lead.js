@@ -1,7 +1,7 @@
 /*
  * POST /api/lead — saytdagi arizani Telegram'ga (admin lichkasiga) yuboradi.
- * Vercel Environment Variables:
- *   TELEGRAM_BOT_TOKEN — @BotFather bergan token
+ * Cloudflare Pages Function. Sozlamalar (Settings → Variables and Secrets):
+ *   TELEGRAM_BOT_TOKEN — @BotFather bergan token (Secret sifatida saqlang)
  *   TELEGRAM_CHAT_ID   — admin chat_id (bir nechta bo'lsa vergul bilan: 111,222)
  * Muhim: admin avval botga /start yozgan bo'lishi kerak, aks holda bot unga yoza olmaydi.
  */
@@ -23,6 +23,13 @@ const LABELS = {
   comment: '💬 Izoh',
 };
 const LANG_NAMES = { uz: "O'zbek (lotin)", cyr: "O'zbek (kirill)", ru: 'Rus' };
+const UTM_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+];
 
 function clean(v, max) {
   return (
@@ -36,47 +43,18 @@ function clean(v, max) {
 function html(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
-
-async function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return JSON.parse(req.body || '{}');
-  const chunks = [];
-  for await (const c of req) chunks.push(c);
-  return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+function json(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
 }
 
-module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ ok: false, error: 'method_not_allowed' });
-  }
-
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = (process.env.TELEGRAM_CHAT_ID || '')
-    .split(',')
-    .map(s => s.trim())
-    .filter(Boolean);
-  if (!token || !chatIds.length) {
-    console.error('TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHAT_ID sozlanmagan');
-    return res.status(500).json({ ok: false, error: 'not_configured' });
-  }
-
-  let body;
-  try {
-    body = await readBody(req);
-  } catch {
-    return res.status(400).json({ ok: false, error: 'bad_json' });
-  }
-
-  // Honeypot: botlar yashirin "website" maydonini to'ldiradi — jimgina "ok" qaytaramiz
-  if (body.website) return res.status(200).json({ ok: true });
-
+export function buildMessage(body) {
   const data = {};
   for (const k of Object.keys(LIMITS)) data[k] = clean(body[k], LIMITS[k]);
   const digits = data.phone.replace(/\D/g, '');
-  if (data.name.length < 2 || digits.length < 9) {
-    return res.status(400).json({ ok: false, error: 'invalid' });
-  }
+  if (data.name.length < 2 || digits.length < 9) return null;
 
   const lines = ['<b>🟢 Yangi ariza — fazilon.uz</b>', ''];
   for (const k of Object.keys(LABELS)) {
@@ -90,22 +68,41 @@ module.exports = async function handler(req, res) {
   const meta = [];
   const lang = clean(body.lang, 5);
   if (lang) meta.push(`🌐 Til: ${LANG_NAMES[lang] || html(lang)}`);
-  const utm = [
-    'utm_source',
-    'utm_medium',
-    'utm_campaign',
-    'utm_content',
-    'utm_term',
-  ]
-    .map(k =>
-      body[k] ? `${k.replace('utm_', '')}=${html(clean(body[k], 100))}` : ''
-    )
-    .filter(Boolean);
+  const utm = UTM_KEYS.map(k =>
+    body[k] ? `${k.replace('utm_', '')}=${html(clean(body[k], 100))}` : ''
+  ).filter(Boolean);
   if (utm.length) meta.push(`📊 Reklama: ${utm.join(', ')}`);
   if (body.fbclid) meta.push('📣 Manba: Facebook/Instagram reklama');
   if (meta.length) lines.push('', ...meta);
+  return lines.join('\n');
+}
 
-  const text = lines.join('\n');
+export async function onRequestPost({ request, env }) {
+  const token = env.TELEGRAM_BOT_TOKEN;
+  const chatIds = (env.TELEGRAM_CHAT_ID || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+  if (!token || !chatIds.length) {
+    console.error('TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHAT_ID sozlanmagan');
+    return json(500, { ok: false, error: 'not_configured' });
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { ok: false, error: 'bad_json' });
+  }
+  if (!body || typeof body !== 'object') {
+    return json(400, { ok: false, error: 'bad_json' });
+  }
+
+  // Honeypot: botlar yashirin "website" maydonini to'ldiradi — jimgina "ok" qaytaramiz
+  if (body.website) return json(200, { ok: true });
+
+  const text = buildMessage(body);
+  if (!text) return json(400, { ok: false, error: 'invalid' });
 
   try {
     const results = await Promise.all(
@@ -122,14 +119,23 @@ module.exports = async function handler(req, res) {
         }).then(r => r.json())
       )
     );
-    const failed = results.filter(r => !r.ok);
-    if (failed.length === results.length) {
-      console.error('Telegram xatosi:', JSON.stringify(failed));
-      return res.status(502).json({ ok: false, error: 'telegram' });
+    if (results.every(r => !r.ok)) {
+      console.error('Telegram xatosi:', JSON.stringify(results));
+      return json(502, { ok: false, error: 'telegram' });
     }
-    return res.status(200).json({ ok: true });
+    return json(200, { ok: true });
   } catch (e) {
     console.error("Telegram so'rovi bajarilmadi:", e);
-    return res.status(502).json({ ok: false, error: 'telegram' });
+    return json(502, { ok: false, error: 'telegram' });
   }
-};
+}
+
+export function onRequest() {
+  return new Response(
+    JSON.stringify({ ok: false, error: 'method_not_allowed' }),
+    {
+      status: 405,
+      headers: { Allow: 'POST', 'Content-Type': 'application/json' },
+    }
+  );
+}

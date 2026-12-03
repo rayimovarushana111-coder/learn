@@ -24,18 +24,18 @@ export default defineConfig(
   {
     // fazilon.uz static site: plain browser scripts
     files: ['fazilon/**/*.js'],
-    ignores: ['fazilon/api/**'],
+    ignores: ['fazilon/functions/**'],
     languageOptions: {
       sourceType: 'script',
       globals: globals.browser,
     },
   },
   {
-    // fazilon.uz Vercel serverless functions (CommonJS)
-    files: ['fazilon/api/**/*.js'],
+    // fazilon.uz Cloudflare Pages Functions (ES modules, Workers runtime)
+    files: ['fazilon/functions/**/*.js'],
     languageOptions: {
-      sourceType: 'commonjs',
-      globals: globals.node,
+      sourceType: 'module',
+      globals: globals.serviceworker,
     },
   },
   {
