@@ -16,7 +16,10 @@ window.FAZILON = {
   contacts: {
     phone: '+998770904747',
     phoneDisplay: '+998 77 090 47 47',
+    // Telegram kanal (Aloqa bo'limidagi havola)
     telegram: 'https://t.me/fazilonuz',
+    // "Telegramda yozish" tugmalari ochadigan admin lichkasi, masalan 'https://t.me/admin_username'
+    telegramAdmin: 'https://t.me/fazilonmenenjer1',
     instagram: 'https://www.instagram.com/fazilon_uz/',
     address: {
       uz: 'Toshkent shahri, Chilonzor tumani, 1-kvartal (Novza metrosi)',
