@@ -189,11 +189,13 @@
     if (tr && window.track) {
       var ch = tr.hasAttribute('data-phone')
         ? 'phone'
-        : tr.hasAttribute('data-telegram')
-          ? 'telegram'
-          : tr.hasAttribute('data-instagram')
-            ? 'instagram'
-            : 'other';
+        : tr.hasAttribute('data-telegram-dm')
+          ? 'telegram_dm'
+          : tr.hasAttribute('data-telegram')
+            ? 'telegram'
+            : tr.hasAttribute('data-instagram')
+              ? 'instagram'
+              : 'other';
       window.track(tr.getAttribute('data-track'), { channel: ch });
     }
   });
@@ -421,6 +423,12 @@
   if (c.telegram)
     document.querySelectorAll('a[data-telegram]').forEach(function (a) {
       a.href = c.telegram;
+    });
+  // "Telegramda yozish" tugmalari — admin lichkasi (bo'lmasa kanal)
+  var dm = c.telegramAdmin || c.telegram;
+  if (dm)
+    document.querySelectorAll('a[data-telegram-dm]').forEach(function (a) {
+      a.href = dm;
     });
   if (c.instagram)
     document.querySelectorAll('a[data-instagram]').forEach(function (a) {
