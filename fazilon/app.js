@@ -469,9 +469,12 @@
   function initHeroSlider() {
     var box = document.getElementById('heroSlides');
     if (!box) return;
-    hero.list = (cfg.products || []).filter(function (p) {
-      return p.img;
-    });
+    hero.list =
+      cfg.heroSlides && cfg.heroSlides.length
+        ? cfg.heroSlides
+        : (cfg.products || []).filter(function (p) {
+            return p.img;
+          });
     var start = hero.list.findIndex(function (p) {
       return box.querySelector('img').getAttribute('src') === p.img;
     });

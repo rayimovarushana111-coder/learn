@@ -28,6 +28,46 @@ window.FAZILON = {
     mapQuery: 'Tashkent, Chilonzor, Novza metro',
   },
 
+  // --- Bosh oynada aylanib turadigan ishlar ---------------------------------
+  // Bo'sh bo'lsa, katalogdagi mahsulot rasmlari aylanadi.
+  heroSlides: [
+    {
+      img: 'assets/hero/pcg-kitoblar.jpg',
+      uz: 'PCG — brendlangan qoʻllanmalar',
+      ru: 'PCG — брендированные пособия',
+    },
+    {
+      img: 'assets/hero/pcg-ruchkalar.jpg',
+      uz: 'PCG — logotipli ruchkalar',
+      ru: 'PCG — ручки с логотипом',
+    },
+    {
+      img: 'assets/hero/pcg-tablichkalar.jpg',
+      uz: 'PCG — akril tablichkalar',
+      ru: 'PCG — акриловые таблички',
+    },
+    {
+      img: 'assets/hero/pcg-soat.jpg',
+      uz: 'PCG — devor soati',
+      ru: 'PCG — настенные часы',
+    },
+    {
+      img: 'assets/products/kalendar.jpg',
+      uz: 'Premo Energy Group — stol kalendarlari',
+      ru: 'Premo Energy Group — настольные календари',
+    },
+    {
+      img: 'assets/gallery/kalendarlar.jpg',
+      uz: 'Premo Energy Group — kalendarlar toʻplami',
+      ru: 'Premo Energy Group — партия календарей',
+    },
+    {
+      img: 'assets/products/banner.jpg',
+      uz: 'Art Deco — tadbir uchun press-wall',
+      ru: 'Art Deco — пресс-волл для мероприятия',
+    },
+  ],
+
   // --- Mahsulotlar katalogi -------------------------------------------------
   // cat: clothes | sets | office | print
   // img: 'assets/products/fayl.jpg' qo'shsangiz rasm chiqadi, bo'lmasa ikonka ko'rinadi.
