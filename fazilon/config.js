@@ -83,6 +83,13 @@ window.FAZILON = {
     },
     {
       cat: 'sets',
+      icon: 'gift',
+      uz: 'Kubok va mukofotlar',
+      ru: 'Кубки и награды',
+      img: 'assets/products/kubok.jpg',
+    },
+    {
+      cat: 'sets',
       icon: 'bottle',
       uz: 'Termos va termokrujka',
       ru: 'Термосы и термокружки',
@@ -108,6 +115,20 @@ window.FAZILON = {
       uz: 'Ryukzaklar',
       ru: 'Рюкзаки',
       img: 'assets/products/ryukzak.jpg',
+    },
+    {
+      cat: 'sets',
+      icon: 'battery',
+      uz: 'Telefon tutqichlari (podstavka)',
+      ru: 'Подставки для телефона',
+      img: 'assets/products/telefon-tutqich.jpg',
+    },
+    {
+      cat: 'sets',
+      icon: 'box',
+      uz: 'Avtomobil raqam ramkalari',
+      ru: 'Рамки для автономеров',
+      img: 'assets/products/raqam-ramka.jpg',
     },
     {
       cat: 'office',
@@ -178,13 +199,69 @@ window.FAZILON = {
   // type: 'image' | 'video'. src: 'assets/gallery/1.jpg' yoki 'assets/gallery/1.mp4'.
   // Videoda poster (muqova rasm) ham berish mumkin.
   gallery: [
+    {
+      type: 'video',
+      src: 'assets/gallery/kuboklar.mp4',
+      poster: 'assets/gallery/kuboklar.jpg',
+      uz: 'Kristall kuboklar va mukofotlar — tayyor buyurtma',
+      ru: 'Хрустальные кубки и награды — готовый заказ',
+    },
+    {
+      type: 'video',
+      src: 'assets/gallery/kalendarlar.mp4',
+      poster: 'assets/gallery/kalendarlar.jpg',
+      uz: 'Brendlangan stol kalendarlari',
+      ru: 'Брендированные настольные календари',
+    },
+    {
+      type: 'video',
+      src: 'assets/gallery/menyu-papkalar.mp4',
+      poster: 'assets/gallery/menyu-papkalar.jpg',
+      uz: 'Restoran uchun menyu va hisob papkalari',
+      ru: 'Меню и счёт-папки для ресторана',
+    },
+    {
+      type: 'video',
+      src: 'assets/gallery/soyabon-termos.mp4',
+      poster: 'assets/gallery/soyabon-termos.jpg',
+      uz: 'Sovgʻa toʻplami: soyabon va termos',
+      ru: 'Подарочный набор: зонт и термос',
+    },
+    {
+      type: 'video',
+      src: 'assets/gallery/klaviatura-toplam.mp4',
+      poster: 'assets/gallery/klaviatura-toplam.jpg',
+      uz: 'Sovgʻa toʻplami: klaviatura, sichqoncha va fleshka',
+      ru: 'Подарочный набор: клавиатура, мышь и флешка',
+    },
     // { type: 'image', src: 'assets/gallery/1.jpg', uz: 'Futbolkalarga logotip', ru: 'Логотип на футболках' },
-    // { type: 'video', src: 'assets/gallery/1.mp4', poster: 'assets/gallery/1.jpg', uz: 'Ishlab chiqarish', ru: 'Производство' },
+  ],
+
+  // --- Instagram reels (portfolio ostida chiqadi) ----------------------------
+  // Reel havolasidagi kod: instagram.com/reel/<KOD>/
+  instagramReels: [
+    'DgQDMrZuAJY',
+    'DgIXWM3OprE',
+    'Df__OpbO4yz',
+    'DfzkWIex4wl',
+    'Dfjf1e3Ocw7',
+    'DfaHzAlO7_C',
+    'DfPX0Wquk7E',
+    'DdlccJMOpTo',
+    'DZ2HKsvOlZq',
   ],
 
   // --- Mijoz va hamkorlar fikrlari ------------------------------------------
   // Faqat haqiqiy fikrlarni qo'shing. video: 'assets/reviews/1.mp4' (ixtiyoriy).
   testimonials: [
+    {
+      name: 'Mijozimiz',
+      company: '',
+      uz: '',
+      ru: '',
+      video: 'assets/reviews/mijoz-1.mp4',
+      poster: 'assets/reviews/mijoz-1.jpg',
+    },
     // { name: 'Ism Familiya', company: 'Kompaniya nomi', uz: 'Fikr matni', ru: 'Текст отзыва', photo: '', video: '' },
   ],
 

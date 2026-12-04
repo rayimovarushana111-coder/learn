@@ -108,6 +108,10 @@ window.I18N = {
     'portfolio.empty':
       'Tez orada bu yerda ishlarimizdan rasm va videolar boʻladi. Hozircha ularni Instagram va Telegram kanalimizda koʻring.',
 
+    'portfolio.igTitle': 'Instagram sahifamizdan',
+    'portfolio.igMore': 'Barcha ishlarimiz Instagramda',
+    'portfolio.igOpen': 'Instagramda koʻrish',
+
     'reviews.kicker': 'Fikrlar',
     'reviews.title': 'Mijoz va hamkorlarimiz fikri',
     'reviews.empty': 'Mijozlarimiz fikrlari tez orada shu yerda paydo boʻladi.',
@@ -274,6 +278,10 @@ window.I18N = {
     'portfolio.title': 'Фото и видео выполненных заказов',
     'portfolio.empty':
       'Скоро здесь появятся фото и видео наших работ. А пока смотрите их в нашем Instagram и Telegram-канале.',
+
+    'portfolio.igTitle': 'Из нашего Instagram',
+    'portfolio.igMore': 'Все работы в Instagram',
+    'portfolio.igOpen': 'Смотреть в Instagram',
 
     'reviews.kicker': 'Отзывы',
     'reviews.title': 'Отзывы клиентов и партнёров',
