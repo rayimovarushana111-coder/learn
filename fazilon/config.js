@@ -14,8 +14,8 @@ window.FAZILON = {
 
   // --- Aloqa ---------------------------------------------------------------
   contacts: {
-    phone: '+998770904747',
-    phoneDisplay: '+998 77 090 47 47',
+    phone: '+998555124747',
+    phoneDisplay: '+998 55 512 47 47',
     // Telegram kanal (Aloqa bo'limidagi havola)
     telegram: 'https://t.me/fazilonuz',
     // "Telegramda yozish" tugmalari ochadigan admin lichkasi, masalan 'https://t.me/admin_username'
