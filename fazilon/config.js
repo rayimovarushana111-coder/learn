@@ -83,6 +83,13 @@ window.FAZILON = {
     },
     {
       cat: 'sets',
+      icon: 'gift',
+      uz: 'Kubok va mukofotlar',
+      ru: 'Кубки и награды',
+      img: 'assets/products/kubok.jpg',
+    },
+    {
+      cat: 'sets',
       icon: 'bottle',
       uz: 'Termos va termokrujka',
       ru: 'Термосы и термокружки',
@@ -108,6 +115,20 @@ window.FAZILON = {
       uz: 'Ryukzaklar',
       ru: 'Рюкзаки',
       img: 'assets/products/ryukzak.jpg',
+    },
+    {
+      cat: 'sets',
+      icon: 'battery',
+      uz: 'Telefon tutqichlari (podstavka)',
+      ru: 'Подставки для телефона',
+      img: 'assets/products/telefon-tutqich.jpg',
+    },
+    {
+      cat: 'sets',
+      icon: 'box',
+      uz: 'Avtomobil raqam ramkalari',
+      ru: 'Рамки для автономеров',
+      img: 'assets/products/raqam-ramka.jpg',
     },
     {
       cat: 'office',
@@ -178,8 +199,14 @@ window.FAZILON = {
   // type: 'image' | 'video'. src: 'assets/gallery/1.jpg' yoki 'assets/gallery/1.mp4'.
   // Videoda poster (muqova rasm) ham berish mumkin.
   gallery: [
+    {
+      type: 'video',
+      src: 'assets/gallery/kuboklar.mp4',
+      poster: 'assets/gallery/kuboklar.jpg',
+      uz: 'Kristall kuboklar va mukofotlar — tayyor buyurtma',
+      ru: 'Хрустальные кубки и награды — готовый заказ',
+    },
     // { type: 'image', src: 'assets/gallery/1.jpg', uz: 'Futbolkalarga logotip', ru: 'Логотип на футболках' },
-    // { type: 'video', src: 'assets/gallery/1.mp4', poster: 'assets/gallery/1.jpg', uz: 'Ishlab chiqarish', ru: 'Производство' },
   ],
 
   // --- Mijoz va hamkorlar fikrlari ------------------------------------------
