@@ -32,34 +32,24 @@ window.FAZILON = {
   // Bo'sh bo'lsa, katalogdagi mahsulot rasmlari aylanadi.
   heroSlides: [
     {
-      img: 'assets/hero/pcg-kitoblar.jpg',
-      uz: 'PCG — brendlangan qoʻllanmalar',
-      ru: 'PCG — брендированные пособия',
+      img: 'assets/hero/pcg-xudi.jpg',
+      uz: 'PCG — brendlangan xudilar',
+      ru: 'PCG — брендированные худи',
     },
     {
-      img: 'assets/hero/pcg-ruchkalar.jpg',
-      uz: 'PCG — logotipli ruchkalar',
-      ru: 'PCG — ручки с логотипом',
+      img: 'assets/hero/premier-set.jpg',
+      uz: 'PREMIER — korporativ sovgʻa toʻplami',
+      ru: 'PREMIER — корпоративный подарочный набор',
     },
     {
-      img: 'assets/hero/pcg-tablichkalar.jpg',
-      uz: 'PCG — akril tablichkalar',
-      ru: 'PCG — акриловые таблички',
+      img: 'assets/hero/pcg-vizitka.jpg',
+      uz: 'PCG — akril vizitka',
+      ru: 'PCG — акриловая визитка',
     },
     {
-      img: 'assets/hero/pcg-soat.jpg',
-      uz: 'PCG — devor soati',
-      ru: 'PCG — настенные часы',
-    },
-    {
-      img: 'assets/products/kalendar.jpg',
-      uz: 'Premo Energy Group — stol kalendarlari',
-      ru: 'Premo Energy Group — настольные календари',
-    },
-    {
-      img: 'assets/gallery/kalendarlar.jpg',
-      uz: 'Premo Energy Group — kalendarlar toʻplami',
-      ru: 'Premo Energy Group — партия календарей',
+      img: 'assets/hero/pcg-suv.jpg',
+      uz: 'PCG — logotipli suv',
+      ru: 'PCG — вода с логотипом',
     },
     {
       img: 'assets/products/banner.jpg',
