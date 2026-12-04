@@ -62,6 +62,7 @@
     renderProducts();
     renderGallery();
     renderTestimonials();
+    heroCaption();
     var addr = document.getElementById('addr');
     if (addr) addr.textContent = pick(cfg.contacts && cfg.contacts.address);
   }
@@ -458,6 +459,51 @@
     { passive: true }
   );
 
+  /* ---------------- Hero: ishlarimiz aylanib turadi ---------------- */
+  var hero = { list: [], i: 0 };
+  function heroCaption() {
+    var cap = document.getElementById('heroCaption');
+    var p = hero.list[hero.i];
+    if (cap && p) cap.textContent = pick(p);
+  }
+  function initHeroSlider() {
+    var box = document.getElementById('heroSlides');
+    if (!box) return;
+    hero.list = (cfg.products || []).filter(function (p) {
+      return p.img;
+    });
+    var start = hero.list.findIndex(function (p) {
+      return box.querySelector('img').getAttribute('src') === p.img;
+    });
+    hero.i = start < 0 ? 0 : start;
+    heroCaption();
+    if (hero.list.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var imgs = box.querySelectorAll('img');
+    var cur = 0;
+    var preload = function (k) {
+      var im = new Image();
+      im.src = hero.list[k % hero.list.length].img;
+    };
+    preload(hero.i + 1);
+    setInterval(function () {
+      if (document.hidden) return;
+      hero.i = (hero.i + 1) % hero.list.length;
+      var next = imgs[1 - cur];
+      next.onload = function () {
+        next.onload = null;
+        imgs[cur].classList.remove('is-on');
+        next.classList.add('is-on');
+        cur = 1 - cur;
+        heroCaption();
+        preload(hero.i + 1);
+      };
+      var src = hero.list[hero.i].img;
+      if (next.getAttribute('src') === src && next.complete) next.onload();
+      else next.src = src;
+    }, 3500);
+  }
+
   /* ---------------- Instagram reels ---------------- */
   function renderInstagram() {
     var ids = cfg.instagramReels || [];
@@ -503,6 +549,7 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
+  initHeroSlider();
   applyLang(initialLang());
   renderInstagram();
 })();
