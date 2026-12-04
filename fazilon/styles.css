@@ -744,6 +744,35 @@ button {
   font-weight: 600;
   color: var(--ink);
 }
+.ig {
+  margin-top: 40px;
+}
+.ig h3 {
+  margin: 0 0 18px;
+  font-size: 22px;
+}
+.ig__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(326px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.ig__item .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  border-radius: var(--radius) !important;
+}
+.ig__item blockquote.instagram-media {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--green-100);
+  text-align: center;
+}
+.ig__more {
+  text-align: center;
+  margin-top: 24px;
+}
 .gallery--empty {
   columns: auto;
 }

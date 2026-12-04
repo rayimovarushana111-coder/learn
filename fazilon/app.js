@@ -273,14 +273,15 @@
             var video = r.video
               ? '<video src="' +
                 esc(r.video) +
-                '" controls playsinline preload="none"></video>'
+                '"' +
+                (r.poster ? ' poster="' + esc(r.poster) + '"' : '') +
+                ' controls playsinline preload="none"></video>'
               : '';
+            var text = pick(r);
             return (
               '<article class="review">' +
               video +
-              '<blockquote>' +
-              esc(pick(r)) +
-              '</blockquote>' +
+              (text ? '<blockquote>' + esc(text) + '</blockquote>' : '') +
               '<footer><div class="review__avatar">' +
               avatar +
               '</div><div><b>' +
@@ -457,6 +458,51 @@
     { passive: true }
   );
 
+  /* ---------------- Instagram reels ---------------- */
+  function renderInstagram() {
+    var ids = cfg.instagramReels || [];
+    var wrap = document.getElementById('igWrap');
+    if (!wrap || !ids.length) return;
+    wrap.hidden = false;
+    document.getElementById('igGrid').innerHTML = ids
+      .map(function (id) {
+        var url = 'https://www.instagram.com/reel/' + esc(id) + '/';
+        return (
+          '<div class="ig__item"><blockquote class="instagram-media" data-instgrm-permalink="' +
+          url +
+          '?utm_source=ig_embed" data-instgrm-version="14"><a href="' +
+          url +
+          '" target="_blank" rel="noopener">' +
+          esc(t('portfolio.igOpen')) +
+          '</a></blockquote></div>'
+        );
+      })
+      .join('');
+    // embed.js faqat bo'limga yaqinlashganda yuklanadi — sayt tez ochiladi
+    var load = function () {
+      if (window.instgrm) return window.instgrm.Embeds.process();
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.instagram.com/embed.js';
+      document.body.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          if (entries[0].isIntersecting) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '600px' }
+      );
+      io.observe(wrap);
+    } else {
+      load();
+    }
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
   applyLang(initialLang());
+  renderInstagram();
 })();
