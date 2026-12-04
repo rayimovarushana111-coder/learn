@@ -71,7 +71,8 @@ window.I18N = {
     'catalog.office': 'Ofis',
     'catalog.tech': 'Gadjetlar',
     'catalog.bags': 'Sumkalar',
-    'catalog.sets': 'Toʻplamlar',
+    'catalog.sets': 'Sovgʻalar',
+    'catalog.print': 'Poligrafiya',
     'catalog.more':
       'Bu yerda boʻlmagan mahsulot kerakmi? Yozing — topib, logotip tushirib beramiz.',
 
@@ -239,7 +240,8 @@ window.I18N = {
     'catalog.office': 'Офис',
     'catalog.tech': 'Гаджеты',
     'catalog.bags': 'Сумки',
-    'catalog.sets': 'Наборы',
+    'catalog.sets': 'Подарки',
+    'catalog.print': 'Полиграфия',
     'catalog.more':
       'Нужного изделия нет в списке? Напишите — найдём и нанесём логотип.',
 
