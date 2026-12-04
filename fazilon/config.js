@@ -103,6 +103,13 @@ window.FAZILON = {
       img: 'assets/products/yol-yostigi.jpg',
     },
     {
+      cat: 'sets',
+      icon: 'backpack',
+      uz: 'Ryukzaklar',
+      ru: 'Рюкзаки',
+      img: 'assets/products/ryukzak.jpg',
+    },
+    {
       cat: 'office',
       icon: 'notebook',
       uz: 'Kundalik va bloknotlar',
@@ -124,11 +131,32 @@ window.FAZILON = {
       img: 'assets/products/soat.jpg',
     },
     {
+      cat: 'office',
+      icon: 'calendar',
+      uz: 'Stol kalendarlari',
+      ru: 'Настольные календари',
+      img: 'assets/products/kalendar.jpg',
+    },
+    {
+      cat: 'office',
+      icon: 'gift',
+      uz: 'Stol bayroqchalari',
+      ru: 'Настольные флажки',
+      img: 'assets/products/stol-bayrogi.jpg',
+    },
+    {
       cat: 'print',
       icon: 'notebook',
       uz: 'Vizitkalar',
       ru: 'Визитки',
       img: 'assets/products/vizitka.jpg',
+    },
+    {
+      cat: 'print',
+      icon: 'notebook',
+      uz: 'Spiralli bloknotlar',
+      ru: 'Блокноты на пружине',
+      img: 'assets/products/spiral-bloknot.jpg',
     },
     {
       cat: 'print',
